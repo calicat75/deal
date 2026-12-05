@@ -77,13 +77,17 @@ public class DealService {
         statement.setClient(client);
         statement.setStatus(ApplicationStatus.PREAPPROVAL);
         statement.setCreationDate(LocalDateTime.now());
-        statement.setStatusHistory(List.of(
+        statement.setStatusHistory(
+                new java.util.ArrayList<>()
+        );
+
+        statement.getStatusHistory().add(
                 new StatementStatusHistoryDto(
                         ApplicationStatus.PREAPPROVAL,
                         LocalDateTime.now(),
                         ChangeType.AUTOMATIC
                 )
-        ));
+        );
 
         statement = statementRepository.save(statement);
 
@@ -122,9 +126,9 @@ public class DealService {
 
         statement.getStatusHistory().add(
                 new StatementStatusHistoryDto(
-                        ApplicationStatus.APPROVED,
+                        ApplicationStatus.CC_APPROVED,
                         LocalDateTime.now(),
-                        ChangeType.MANUAL
+                        ChangeType.AUTOMATIC
                 )
         );
 

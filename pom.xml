@@ -98,13 +98,15 @@
 	<build>
 		<plugins>
 
-			<!-- Сборка Spring Boot приложения -->
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+
+				<configuration>
+					<mainClass>ru.calculator.deal.DealApplication</mainClass>
+				</configuration>
 			</plugin>
 
-			<!-- Проверка покрытия тестами -->
 			<plugin>
 				<groupId>org.jacoco</groupId>
 				<artifactId>jacoco-maven-plugin</artifactId>

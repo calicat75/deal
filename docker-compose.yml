@@ -1,0 +1,24 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: deal-postgres
+
+    environment:
+      POSTGRES_DB: deal
+      POSTGRES_USER: deal
+      POSTGRES_PASSWORD: deal
+
+    ports:
+      - "5433:5432"
+
+    volumes:
+      - deal_postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U deal -d deal"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  deal_postgres_data:

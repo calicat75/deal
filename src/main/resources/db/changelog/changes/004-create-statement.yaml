@@ -1,44 +1,10 @@
 databaseChangeLog:
   - changeSet:
-      id: 001-create-deal-tables
+      id: 004-create-statement-table
       author: deal
       changes:
         - sql:
             sql: |
-              CREATE TABLE passport (
-                  id UUID PRIMARY KEY,
-                  series VARCHAR(4) NOT NULL,
-                  number VARCHAR(6) NOT NULL,
-                  CONSTRAINT uq_passport_series_number
-                      UNIQUE (series, number)
-              );
-
-              CREATE TABLE client (
-                  client_id UUID PRIMARY KEY,
-                  last_name VARCHAR(100) NOT NULL,
-                  first_name VARCHAR(100) NOT NULL,
-                  middle_name VARCHAR(100),
-                  birth_date DATE NOT NULL,
-                  email VARCHAR(255) NOT NULL,
-                  passport_id UUID NOT NULL UNIQUE,
-
-                  CONSTRAINT fk_client_passport
-                      FOREIGN KEY (passport_id)
-                      REFERENCES passport(id)
-              );
-
-              CREATE TABLE credit (
-                  credit_id UUID PRIMARY KEY,
-                  amount DECIMAL(15, 2) NOT NULL,
-                  term INTEGER NOT NULL,
-                  monthly_payment DECIMAL(15, 2) NOT NULL,
-                  rate DECIMAL(8, 4) NOT NULL,
-                  psk DECIMAL(8, 4) NOT NULL,
-                  payment_schedule JSONB,
-                  insurance_enabled BOOLEAN NOT NULL,
-                  salary_client BOOLEAN NOT NULL
-              );
-
               CREATE TABLE statement (
                   statement_id UUID PRIMARY KEY,
                   client_id UUID NOT NULL,
@@ -77,11 +43,7 @@ databaseChangeLog:
 
               CREATE INDEX idx_statement_creation_date
                   ON statement(creation_date);
-
       rollback:
         - sql:
             sql: |
               DROP TABLE IF EXISTS statement;
-              DROP TABLE IF EXISTS credit;
-              DROP TABLE IF EXISTS client;
-              DROP TABLE IF EXISTS passport;

@@ -6,9 +6,9 @@ spring:
     name: deal
 
   datasource:
-    url: jdbc:postgresql://localhost:5433/deal
-    username: deal
-    password: deal
+    url: ${DEAL_DB_URL:jdbc:postgresql://localhost:5433/deal}
+    username: ${DEAL_DB_USERNAME:deal}
+    password: ${DEAL_DB_PASSWORD}
     driver-class-name: org.postgresql.Driver
 
   jpa:
@@ -40,4 +40,7 @@ management:
         include: health,info
 
 calculator:
-  url: http://localhost:8080
+  url: ${CALCULATOR_URL:http://localhost:8080}
+  endpoints:
+    offers: ${CALCULATOR_OFFERS_PATH:/calculator/offers}
+    calc: ${CALCULATOR_CALC_PATH:/calculator/calc}

@@ -5,6 +5,9 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -13,6 +16,9 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "credit")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Credit {
 
     @Id
@@ -44,79 +50,4 @@ public class Credit {
 
     @Column(name = "salary_client", nullable = false)
     private Boolean salaryClient;
-
-    public Credit() {
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public void setId(UUID id) {
-        this.id = id;
-    }
-
-    public BigDecimal getAmount() {
-        return amount;
-    }
-
-    public void setAmount(BigDecimal amount) {
-        this.amount = amount;
-    }
-
-    public Integer getTerm() {
-        return term;
-    }
-
-    public void setTerm(Integer term) {
-        this.term = term;
-    }
-
-    public BigDecimal getMonthlyPayment() {
-        return monthlyPayment;
-    }
-
-    public void setMonthlyPayment(BigDecimal monthlyPayment) {
-        this.monthlyPayment = monthlyPayment;
-    }
-
-    public BigDecimal getRate() {
-        return rate;
-    }
-
-    public void setRate(BigDecimal rate) {
-        this.rate = rate;
-    }
-
-    public BigDecimal getPsk() {
-        return psk;
-    }
-
-    public void setPsk(BigDecimal psk) {
-        this.psk = psk;
-    }
-
-    public JsonNode getPaymentSchedule() {
-        return paymentSchedule;
-    }
-
-    public void setPaymentSchedule(JsonNode paymentSchedule) {
-        this.paymentSchedule = paymentSchedule;
-    }
-
-    public Boolean getInsuranceEnabled() {
-        return insuranceEnabled;
-    }
-
-    public void setInsuranceEnabled(Boolean insuranceEnabled) {
-        this.insuranceEnabled = insuranceEnabled;
-    }
-
-    public Boolean getSalaryClient() {
-        return salaryClient;
-    }
-
-    public void setSalaryClient(Boolean salaryClient) {
-        this.salaryClient = salaryClient;
-    }
 }

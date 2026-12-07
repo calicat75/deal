@@ -2,6 +2,9 @@ package ru.calculator.deal.entity;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 import ru.calculator.deal.dto.response.StatementStatusHistoryDto;
@@ -14,6 +17,9 @@ import java.util.UUID;
 
 @Entity
 @Table(name = "statement")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Statement {
 
     @Id
@@ -50,81 +56,4 @@ public class Statement {
             columnDefinition = "jsonb")
     private List<StatementStatusHistoryDto> statusHistory =
             new ArrayList<>();
-
-    public Statement() {
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public void setId(UUID id) {
-        this.id = id;
-    }
-
-    public Client getClient() {
-        return client;
-    }
-
-    public void setClient(Client client) {
-        this.client = client;
-    }
-
-    public Credit getCredit() {
-        return credit;
-    }
-
-    public void setCredit(Credit credit) {
-        this.credit = credit;
-    }
-
-    public ApplicationStatus getStatus() {
-        return status;
-    }
-
-    public void setStatus(ApplicationStatus status) {
-        this.status = status;
-    }
-
-    public LocalDateTime getCreationDate() {
-        return creationDate;
-    }
-
-    public void setCreationDate(LocalDateTime creationDate) {
-        this.creationDate = creationDate;
-    }
-
-    public JsonNode getAppliedOffer() {
-        return appliedOffer;
-    }
-
-    public void setAppliedOffer(JsonNode appliedOffer) {
-        this.appliedOffer = appliedOffer;
-    }
-
-    public LocalDateTime getSignDate() {
-        return signDate;
-    }
-
-    public void setSignDate(LocalDateTime signDate) {
-        this.signDate = signDate;
-    }
-
-    public String getSesCode() {
-        return sesCode;
-    }
-
-    public void setSesCode(String sesCode) {
-        this.sesCode = sesCode;
-    }
-
-    public List<StatementStatusHistoryDto> getStatusHistory() {
-        return statusHistory;
-    }
-
-    public void setStatusHistory(
-            List<StatementStatusHistoryDto> statusHistory
-    ) {
-        this.statusHistory = statusHistory;
-    }
 }

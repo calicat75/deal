@@ -1,31 +1,26 @@
 package ru.calculator.deal.controller;
 
-import ru.calculator.deal.dto.request.LoanStatementRequestDto;
-import ru.calculator.deal.dto.response.LoanOfferDto;
-import ru.calculator.deal.service.DealService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import ru.calculator.deal.dto.request.LoanStatementRequestDto;
+import ru.calculator.deal.dto.response.LoanOfferDto;
+import ru.calculator.deal.service.DealService;
 
 import java.util.List;
 
+@Slf4j
 @RestController
 @RequestMapping("/deal")
+@RequiredArgsConstructor
 @Tag(name = "Deal", description = "API микросервиса заявок")
 public class DealController {
 
-    private static final Logger log =
-            LoggerFactory.getLogger(DealController.class);
-
     private final DealService dealService;
-
-    public DealController(DealService dealService) {
-        this.dealService = dealService;
-    }
 
     @PostMapping("/statement")
     @Operation(

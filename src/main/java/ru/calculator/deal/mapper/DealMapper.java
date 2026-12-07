@@ -2,24 +2,26 @@ package ru.calculator.deal.mapper;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import ru.calculator.deal.dto.request.LoanStatementRequestDto;
+import ru.calculator.deal.dto.request.ScoringDataDto;
 import ru.calculator.deal.dto.response.CreditDto;
 import ru.calculator.deal.dto.response.LoanOfferDto;
 import ru.calculator.deal.entity.Client;
 import ru.calculator.deal.entity.Credit;
 import ru.calculator.deal.entity.Passport;
+import ru.calculator.deal.entity.Statement;
 
 import java.util.UUID;
 
+@Slf4j
 @Component
+@RequiredArgsConstructor
 public class DealMapper {
 
     private final ObjectMapper objectMapper;
-
-    public DealMapper(ObjectMapper objectMapper) {
-        this.objectMapper = objectMapper;
-    }
 
     public Passport toPassport(LoanStatementRequestDto request) {
         Passport passport = new Passport();
@@ -68,7 +70,39 @@ public class DealMapper {
         return credit;
     }
 
-    public JsonNode toJsonNode(LoanOfferDto offer) {
+    public JsonNode toAppliedOfferJson(LoanOfferDto offer) {
         return objectMapper.valueToTree(offer);
+    }
+
+    public ScoringDataDto toScoringData(
+            Statement statement,
+            LoanOfferDto offer
+    ) {
+        Client client = statement.getClient();
+        Passport passport = client.getPassport();
+
+        ScoringDataDto scoringData = new ScoringDataDto();
+
+        scoringData.setAmount(offer.getTotalAmount());
+        scoringData.setTerm(offer.getTerm());
+
+        scoringData.setFirstName(client.getFirstName());
+        scoringData.setLastName(client.getLastName());
+        scoringData.setMiddleName(client.getMiddleName());
+        scoringData.setBirthdate(client.getBirthDate());
+
+        scoringData.setPassportSeries(passport.getSeries());
+        scoringData.setPassportNumber(passport.getNumber());
+
+        scoringData.setIsInsuranceEnabled(
+                offer.getIsInsuranceEnabled()
+        );
+        scoringData.setIsSalaryClient(
+                offer.getIsSalaryClient()
+        );
+
+        log.info("Данные для скоринга сформированы");
+
+        return scoringData;
     }
 }

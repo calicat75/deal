@@ -1,0 +1,18 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-create-passport-table
+      author: deal
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE passport (
+                  id UUID PRIMARY KEY,
+                  series VARCHAR(4) NOT NULL,
+                  number VARCHAR(6) NOT NULL,
+                  CONSTRAINT uq_passport_series_number
+                      UNIQUE (series, number)
+              );
+      rollback:
+        - sql:
+            sql: |
+              DROP TABLE IF EXISTS passport;

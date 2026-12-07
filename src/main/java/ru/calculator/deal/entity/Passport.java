@@ -4,11 +4,17 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.util.UUID;
 
 @Entity
 @Table(name = "passport")
+@Getter
+@Setter
+@NoArgsConstructor
 public class Passport {
 
     @Id
@@ -20,37 +26,4 @@ public class Passport {
 
     @Column(name = "number", nullable = false, length = 6)
     private String number;
-
-    public Passport() {
-    }
-
-    public Passport(UUID id, String series, String number) {
-        this.id = id;
-        this.series = series;
-        this.number = number;
-    }
-
-    public UUID getId() {
-        return id;
-    }
-
-    public void setId(UUID id) {
-        this.id = id;
-    }
-
-    public String getSeries() {
-        return series;
-    }
-
-    public void setSeries(String series) {
-        this.series = series;
-    }
-
-    public String getNumber() {
-        return number;
-    }
-
-    public void setNumber(String number) {
-        this.number = number;
-    }
 }

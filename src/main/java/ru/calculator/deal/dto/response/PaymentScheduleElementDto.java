@@ -1,9 +1,15 @@
-
 package ru.calculator.deal.dto.response;
+
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
+@Getter
+@Setter
+@NoArgsConstructor
 public class PaymentScheduleElementDto {
 
     private Integer number;
@@ -17,55 +23,4 @@ public class PaymentScheduleElementDto {
     private BigDecimal debtPayment;
 
     private BigDecimal remainingDebt;
-
-    public PaymentScheduleElementDto() {
-    }
-
-    public Integer getNumber() {
-        return number;
-    }
-
-    public void setNumber(Integer number) {
-        this.number = number;
-    }
-
-    public LocalDate getDate() {
-        return date;
-    }
-
-    public void setDate(LocalDate date) {
-        this.date = date;
-    }
-
-    public BigDecimal getTotalPayment() {
-        return totalPayment;
-    }
-
-    public void setTotalPayment(BigDecimal totalPayment) {
-        this.totalPayment = totalPayment;
-    }
-
-    public BigDecimal getInterestPayment() {
-        return interestPayment;
-    }
-
-    public void setInterestPayment(BigDecimal interestPayment) {
-        this.interestPayment = interestPayment;
-    }
-
-    public BigDecimal getDebtPayment() {
-        return debtPayment;
-    }
-
-    public void setDebtPayment(BigDecimal debtPayment) {
-        this.debtPayment = debtPayment;
-    }
-
-    public BigDecimal getRemainingDebt() {
-        return remainingDebt;
-    }
-
-    public void setRemainingDebt(BigDecimal remainingDebt) {
-        this.remainingDebt = remainingDebt;
-    }
 }

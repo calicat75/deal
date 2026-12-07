@@ -1,40 +1,43 @@
 package ru.calculator.deal.client;
 
-import ru.calculator.deal.dto.request.ScoringDataDto;
-import ru.calculator.deal.dto.response.CreditDto;
-import ru.calculator.deal.dto.response.LoanOfferDto;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import ru.calculator.deal.dto.request.LoanStatementRequestDto;
+import ru.calculator.deal.dto.request.ScoringDataDto;
+import ru.calculator.deal.dto.response.CreditDto;
+import ru.calculator.deal.dto.response.LoanOfferDto;
 
 import java.util.List;
 
+@Slf4j
 @Component
 public class CalculatorClient {
 
-    private static final Logger log =
-            LoggerFactory.getLogger(CalculatorClient.class);
-
     private final RestClient restClient;
     private final String calculatorUrl;
+    private final String offersPath;
+    private final String calcPath;
 
     public CalculatorClient(
             RestClient restClient,
-            @Value("${calculator.url}") String calculatorUrl
+            @Value("${calculator.url}") String calculatorUrl,
+            @Value("${calculator.endpoints.offers}") String offersPath,
+            @Value("${calculator.endpoints.calc}") String calcPath
     ) {
         this.restClient = restClient;
         this.calculatorUrl = calculatorUrl;
+        this.offersPath = offersPath;
+        this.calcPath = calcPath;
     }
 
     public List<LoanOfferDto> getOffers(LoanStatementRequestDto request) {
         log.info("Отправка запроса предложений в Calculator");
 
         List<LoanOfferDto> offers = restClient.post()
-                .uri(calculatorUrl + "/calculator/offers")
+                .uri(calculatorUrl + offersPath)
                 .body(request)
                 .retrieve()
                 .body(new ParameterizedTypeReference<>() {});
@@ -53,7 +56,7 @@ public class CalculatorClient {
         log.info("Отправка данных на полный расчёт кредита");
 
         CreditDto credit = restClient.post()
-                .uri(calculatorUrl + "/calculator/calc")
+                .uri(calculatorUrl + calcPath)
                 .body(request)
                 .retrieve()
                 .body(CreditDto.class);

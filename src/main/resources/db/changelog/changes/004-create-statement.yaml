@@ -1,0 +1,49 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-statement-table
+      author: deal
+      changes:
+        - sql:
+            sql: |
+              CREATE TABLE statement (
+                  statement_id UUID PRIMARY KEY,
+                  client_id UUID NOT NULL,
+                  credit_id UUID UNIQUE,
+                  status VARCHAR(50) NOT NULL,
+                  creation_date TIMESTAMP NOT NULL,
+                  applied_offer JSONB,
+                  sign_date TIMESTAMP,
+                  ses_code VARCHAR(255),
+                  status_history JSONB NOT NULL DEFAULT '[]'::jsonb,
+
+                  CONSTRAINT fk_statement_client
+                      FOREIGN KEY (client_id)
+                      REFERENCES client(client_id),
+
+                  CONSTRAINT fk_statement_credit
+                      FOREIGN KEY (credit_id)
+                      REFERENCES credit(credit_id),
+
+                  CONSTRAINT chk_statement_status
+                      CHECK (
+                          status IN (
+                              'PREAPPROVAL',
+                              'APPROVED',
+                              'CC_APPROVED',
+                              'DOCUMENTS_CREATED'
+                          )
+                      )
+              );
+
+              CREATE INDEX idx_statement_client_id
+                  ON statement(client_id);
+
+              CREATE INDEX idx_statement_status
+                  ON statement(status);
+
+              CREATE INDEX idx_statement_creation_date
+                  ON statement(creation_date);
+      rollback:
+        - sql:
+            sql: |
+              DROP TABLE IF EXISTS statement;

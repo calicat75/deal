@@ -1,0 +1,46 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: deal
+
+  datasource:
+    url: ${DEAL_DB_URL:jdbc:postgresql://localhost:5433/deal}
+    username: ${DEAL_DB_USERNAME:deal}
+    password: ${DEAL_DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+  jackson:
+    serialization:
+      write-dates-as-timestamps: false
+
+logging:
+  level:
+    root: INFO
+    ru.calculator.deal: DEBUG
+    org.hibernate.SQL: DEBUG
+    liquibase: INFO
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+calculator:
+  url: ${CALCULATOR_URL:http://localhost:8080}
+  endpoints:
+    offers: ${CALCULATOR_OFFERS_PATH:/calculator/offers}
+    calc: ${CALCULATOR_CALC_PATH:/calculator/calc}
